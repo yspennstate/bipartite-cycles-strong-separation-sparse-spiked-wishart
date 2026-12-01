@@ -1,0 +1,315 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Simple bipartite cycles strongly separate sparse spiked Wishart models above the spectral transition},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Degree O(sqrt(log n)) strong separation above the BBP threshold for sparse-Rademacher spiked Wishart models with exact support-fluctuation control}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Qq}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+
+\title[Bipartite cycles for sparse spiked Wishart]{Simple bipartite cycles strongly separate sparse spiked Wishart models above the spectral transition}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{62H25, 62C20, 60B20}
+\keywords{Sparse PCA, spiked Wishart model, low-degree polynomials, bipartite cycles, BBP transition, strong separation}
+
+\begin{document}
+
+\begin{abstract}
+We construct an explicit sequence of low-degree polynomials that strongly separates the binomial sparse-Rademacher spiked Wishart model from standard Gaussian noise above the Baik--Ben Arous--P\'ech\'e spectral transition. When $n / N \to \gamma \in (0, \infty)$, $k \to \infty$ with $k \le n$, and the constant spike strength satisfies $\beta > \sqrt{\gamma}$, the ordered sum $C_\ell$ of simple bipartite $2\ell$-cycles strongly separates the planted and null distributions for $\ell = \max\{2, \lfloor \sqrt{\log \min(k, N)} \rfloor\}$, giving polynomial degree $2\ell = O(\sqrt{\log n})$ (in particular $O(\log n)$). Our finite-sample variance proof controls all overlap contractions and random support fluctuations unconditionally without conditioning away rare supports. We also establish an exact support-variance identity proving relative variance at least $\ell^2 (1 - k/n)/k$, showing why naive $\ell = \Theta(\log n)$ choices fail when $k = \log n$ and why $k \to \infty$ cannot be dropped.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, model, and main results}\label{sec:intro}
+
+We study hypothesis testing between two distributions on $n \times N$ real data matrices $Y \in \R^{n \times N}$. Under the null law $\Qq$, the entries of $Y$ are i.i.d.\ standard Gaussian $\mathcal{N}(0, 1)$. Under the planted sparse spiked Wishart law $\Pp$, we first draw a sparse Rademacher spike $x \in \R^n$ with independent coordinates
+\begin{equation}\label{eq:prior}
+\Pp\bigl(x_i = 1/\sqrt{k}\bigr) = \Pp\bigl(x_i = -1/\sqrt{k}\bigr) = \frac{k}{2 n}, \qquad \Pp(x_i = 0) = 1 - \frac{k}{n},
+\end{equation}
+and then draw $N$ conditionally independent columns with law $\mathcal{N}(0, I_n + \beta x x^\top)$. Here $1 \le k \le n$ (not necessarily an integer) and $\beta > 0$ in finite-sample statements, while $\beta$ is fixed in asymptotic statements. Following Wein~\cite[Definitions~3.4 and~3.8]{Wein2025}, a sequence of polynomials $f = f_{n, N}(Y)$ \emph{strongly separates} $\Pp$ and $\Qq$ if
+\begin{equation}\label{eq:sep}
+\frac{|\E_{\Pp} f - \E_{\Qq} f|}{\sqrt{\max\{\Var_{\Pp} f,\, \Var_{\Qq} f\}}} \longrightarrow \infty.
+\end{equation}
+
+In the proportional regime $n / N \to \gamma \in (0, \infty)$, the classical Baik--Ben Arous--P\'ech\'e (BBP) spectral transition~\cite{BBP2005,BS2006} lies at $\lambda := \beta / \sqrt{\gamma} = 1$. Wein~\cite[Section~4.4]{Wein2025} explicitly asks for a degree-$O(\log n)$ polynomial achieving strong separation~\eqref{eq:sep} whenever $\lambda > 1$ and $k \to \infty$, complementing the subcritical lower bound of~\cite[Theorem~3.9]{Wein2025} and Ding, Kunisky, Wein, and Bandeira~\cite[Theorem~2.14(a)]{DKWB2023}. While~\cite[Theorem~2.15(a)]{DKWB2023} proves divergence of the low-degree likelihood-ratio norm (a null second moment) when $\lambda > 1$, strong separation~\eqref{eq:sep} additionally requires controlling the planted variance $\Var_{\Pp} f$ under the sparse binomial prior~\eqref{eq:prior}.
+
+For $2 \le \ell \le \min(n, N)$, consider the ordered simple bipartite $2\ell$-cycle polynomial (a rescaling of the bipartite signed cycles introduced by Banerjee and Ma~\cite{BM2018,BM2022} under fixed sub-Gaussian priors):
+\begin{equation}\label{eq:cycle}
+C_\ell(Y) = \frac{1}{(n N)^{\ell/2}} \sum_{\substack{i_1, \dots, i_\ell \in [n] \text{ distinct} \\ j_1, \dots, j_\ell \in [N] \text{ distinct}}} \prod_{t = 1}^\ell Y_{i_t j_t} Y_{i_{t+1} j_t}, \qquad i_{\ell + 1} = i_1.
+\end{equation}
+Each unoriented cycle has $2\ell$ ordered representations (including at $\ell = 2$), and $\deg C_\ell = 2\ell$. Note that under~\eqref{eq:prior} with $k = o(n)$, $\sqrt{n}\, x_i$ has diverging fourth moment $n / k \to \infty$, so fixed sub-Gaussian central limit theorems~\cite{BM2018} do not control $\Var_{\Pp} C_\ell$.
+
+Write $\fall{t}{j} = t(t - 1)\cdots(t - j + 1)$ ($\fall{t}{0} = 1$), $A_\ell = \fall{n}{\ell} \fall{N}{\ell} / (n N)^\ell$, $\gamma_n = n / N$, and $\lambda_n = \beta / \sqrt{\gamma_n}$.
+
+\begin{theorem}[Finite-sample moments and planted variance]\label{thm:finite}
+For all $n, N \ge 2$, $2 \le \ell \le \min(n, N)$, $1 \le k \le n$, and $\beta > 0$, define
+\begin{equation}\label{eq:H}
+H_\ell = (\ell + 1)^2 \ell^{4\ell} \Bigl[12 \max\{1, \gamma_n\} \max\{1, \beta^{-2}\}\Bigr]^\ell.
+\end{equation}
+Then
+\begin{align}
+\E_{\Qq} C_\ell &= 0, \qquad \E_{\Pp} C_\ell = \lambda_n^\ell A_\ell, \qquad \Var_{\Qq} C_\ell = 2 \ell A_\ell, \label{eq:means} \\
+2 \ell A_\ell &\le \Var_{\Pp} C_\ell \le 2 \ell A_\ell + \lambda_n^{2\ell} H_\ell \left(\frac{1}{k} + \frac{1}{N}\right). \label{eq:plantvar}
+\end{align}
+Consequently, both null and planted relative variances are bounded above by
+\begin{equation}\label{eq:relative}
+\frac{\max\{\Var_{\Pp} C_\ell,\, \Var_{\Qq} C_\ell\}}{(\E_{\Pp} C_\ell)^2} \le \frac{2 \ell \lambda_n^{-2\ell}}{A_\ell} + \frac{H_\ell}{A_\ell^2}\left(\frac{1}{k} + \frac{1}{N}\right).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Degree-$O(\sqrt{\log n})$ strong separation]\label{cor:main}
+Suppose $n / N \to \gamma \in (0, \infty)$, $k \to \infty$ with $k \le n$, and $\beta > \sqrt{\gamma}$ is constant. Setting $m = \min(k, N)$ and $\ell = \max\{2, \lfloor \sqrt{\log m} \rfloor\}$ for all sufficiently large $n$, the polynomial $f = C_\ell$ strongly separates $\Pp$ and $\Qq$ with $\deg f = 2\ell = O(\sqrt{\log n})$ (in particular $O(\log n)$).
+\end{corollary}
+
+\begin{proof}
+Since $m \to \infty$, eventually $2 \le \ell \le \min(n, N)$ and $\ell \to \infty$. By $1 - \prod_s (1 - u_s) \le \sum_s u_s$ for $u_s \in [0, 1]$,
+\begin{equation}\label{eq:A}
+0 \le 1 - A_\ell \le \frac{\ell(\ell - 1)}{2}\left(\frac{1}{n} + \frac{1}{N}\right) \le \frac{\log m}{m} \longrightarrow 0.
+\end{equation}
+Because $\gamma_n \to \gamma$ and $\beta$ is fixed,~\eqref{eq:H} gives $\log H_\ell = 4\ell \log \ell + O(\ell) = o(\log m)$, so $H_\ell(1/k + 1/N) \le 2 H_\ell / m \to 0$. Meanwhile $\lambda_n \to \lambda > 1$, so $2\ell \lambda_n^{-2\ell} \to 0$. Hence~\eqref{eq:relative} tends to $0$, proving~\eqref{eq:sep}. Since $m \le n$, $\deg C_\ell = 2\ell = O(\sqrt{\log n})$.
+\end{proof}
+
+Intuitively, why does an adaptive cycle length $\ell = \lfloor \sqrt{\log \min(k, N)} \rfloor$ succeed where a fixed logarithmic choice $\ell = \Theta(\log n)$ can fail? Under $\Pp$, the planted mean grows exponentially as $\lambda_n^\ell$ against the null standard deviation $\sqrt{2\ell}$, so any diverging $\ell \to \infty$ achieves unbounded null signal-to-noise ratio whenever $\lambda > 1$. However, under the sparse binomial prior~\eqref{eq:prior}, the actual support size $M = |\operatorname{supp}(x)| \sim \operatorname{Bin}(n, k/n)$ fluctuates around $k$ with relative standard deviation $\sim 1/\sqrt{k}$, inducing a relative variance $\approx \ell^2 / k$ in $\E[C_\ell \mid x] \propto \fall{M}{\ell}$. Taking $\ell = \Theta(\log n)$ when $k = \log n$ blows up $\ell^2 / k \to \infty$, destroying strong separation, whereas keeping $\ell \log \ell = o(\log \min(k, N))$ simultaneously suppresses both support fluctuations ($O(\ell^2 / k)$) and all overlapping-cycle contractions ($H_\ell(1/k + 1/N)$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_bipartite_cycle_snr.pdf}
+\caption{Signal-to-noise ratio and planted-variance control. (a) Null-normalized signal $\lambda_n^\ell \sqrt{A_\ell / (2\ell)}$ at $n = N = 10^{12}$ across $\lambda \in \{0.8, 1.0, 1.2, 1.5\}$. (b) Exact rational moments at $n = N = 10^6, k = 10^3$ comparing null (dashed) and planted (solid) separation for $\ell = 2, 3, 4$. (c) Safe degree $2\lfloor \sqrt{\log m} \rfloor$ as a function of $m = \min(k, N)$. (d) Analytic relative-variance envelope~\eqref{eq:relative}.}
+\label{fig:snr}
+\end{figure}
+
+Figure~\ref{fig:snr} illustrates the signal-to-noise ratio and planted-variance envelope. Section~\ref{sec:proof} proves Theorem~\ref{thm:finite} via an exact common-noise contraction formula and a graph-theoretic path-endpoint inequality. Section~\ref{sec:obstructions} proves the exact support-variance identity, the $\ell = o(\sqrt{k})$ necessity barrier, and the impossibility of strong separation when $k$ stays bounded. Section~\ref{sec:audit} records exact dual-engine rational verifications and open questions.
+
+\section{Proof of Theorem~\ref{thm:finite}}\label{sec:proof}
+
+Realize the planted model via the latent representation
+\begin{equation}\label{eq:latent}
+Y_{ij} = Z_{ij} + \sqrt{\beta}\, x_i g_j,
+\end{equation}
+where $Z = (Z_{ij})$, $g = (g_j)$, and $x = (x_i)$ are mutually independent, $Z_{ij}$ and $g_j$ are i.i.d.\ $\mathcal{N}(0, 1)$, and $x$ follows~\eqref{eq:prior}. The even moments of $x_i$ are
+\begin{equation}\label{eq:xmoment}
+\E[x_i^{2q}] = \frac{1}{n k^{q - 1}} \quad (q \ge 1), \qquad \E[x_i^0] = 1.
+\end{equation}
+In a single ordered simple cycle $C$ of~\eqref{eq:cycle}, all $2\ell$ entries $Y_{ij}$ are distinct, so any term containing a $Z_{ij}$ has zero expectation. The all-signal term has expectation $\beta^\ell \prod_{t=1}^\ell (\E x_{i_t}^2)(\E g_{j_t}^2) = \beta^\ell n^{-\ell}$. Multiplying by $\fall{n}{\ell}\fall{N}{\ell} / (nN)^{\ell/2}$ proves~\eqref{eq:means} for $\E_{\Pp} C_\ell$. Under $\Qq$, a pair of ordered cycles $(C, C')$ has nonzero product expectation if and only if $E(C) = E(C')$ (each entry appearing twice, expectation $1$), and each unoriented cycle has $2\ell$ ordered representations, proving $\Var_{\Qq} C_\ell = 2\ell A_\ell$.
+
+To compute $\Var_{\Pp} C_\ell$, fix two ordered simple bipartite cycles $C, C'$ sharing $r$ row vertices and $c$ column vertices. Expanding the product of their $4\ell$ entries via~\eqref{eq:latent}, a noise variable $Z_{ij}$ yields nonzero expectation if and only if it is chosen in \emph{both} $C$ and $C'$ on a shared edge. Nonzero contractions are therefore indexed bijectively by common-noise edge subsets $S \subseteq E(C) \cap E(C')$. Set $e = |S|$, let $a$ be the number of shared rows of $S$-degree $2$, let $d$ be the number of shared rows of $S$-degree $0$, and let $c_0$ be the number of shared columns of $S$-degree $0$.
+
+\begin{lemma}[Exact contraction contribution]\label{lem:term}
+For a fixed pair of labelled cycles $(C, C')$ and common-noise subset $S \subseteq E(C) \cap E(C')$, the contribution of $S$ to $\E_{\Pp}[\prod_{e \in E(C)} Y_e \prod_{e' \in E(C')} Y_{e'}]$ equals
+\begin{equation}\label{eq:term}
+T(C, C', S) = \beta^{2\ell - e}\, n^{-(2\ell - r - a)}\, k^{-d}\, 3^{c_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Removing $2e$ noise factors leaves $4\ell - 2e$ signal factors, giving $\beta^{2\ell - e}$. Each of the $2\ell - 2r$ unshared rows has signal exponent $2$, while a shared row has signal exponent $4, 2,$ or $0$ according as its $S$-degree is $0, 1,$ or $2$. Thus $2\ell - r - a$ distinct rows carry positive even signal exponent, and exactly $d$ of them carry exponent $4$; by~\eqref{eq:xmoment}, the $x$-expectation is $n^{-(2\ell - r - a)} k^{-d}$. Similarly, a shared column has $g$-exponent $4$ precisely when its $S$-degree is $0$ (giving $\E[g^4] = 3$), and exponent $2$ or $0$ otherwise (giving $1$), yielding $3^{c_0}$.
+\end{proof}
+
+For $S = \varnothing$, $a = 0$, $d = r$, and $c_0 = c$, so subtracting the product of individual cycle expectations $\beta^{2\ell} n^{-2\ell}$ gives the nonnegative empty-$S$ covariance contribution
+\begin{equation}\label{eq:emptycov}
+\beta^{2\ell} n^{-2\ell}\!\left[\left(\frac{n}{k}\right)^r 3^c - 1\right] \ge 0,
+\end{equation}
+which vanishes identically when $r = c = 0$. All nonempty-$S$ terms~\eqref{eq:term} are nonnegative. When $e = 2\ell$, necessarily $E(C) = E(C')$, $r = c = a = \ell$, and $d = c_0 = 0$; summing these $2\ell \fall{n}{\ell}\fall{N}{\ell}$ full-noise contractions produces exactly $2\ell A_\ell$.
+
+\begin{lemma}[Proper-subset vertex inequality]\label{lem:graph}
+Whenever $0 < |S| < 2\ell$, we have $c \ge a + 1$.
+\end{lemma}
+
+\begin{proof}
+Because $S$ is a nonempty proper edge subset of the simple bipartite cycle $C$, $S$ is a vertex-disjoint union of one or more nontrivial paths. Let $b$ and $q$ be the numbers of degree-$1$ row and column vertices in $S$, and let $t$ be the number of column vertices incident to $S$. Counting edges from the row and column sides gives $|S| = 2 a + b = 2 t - q$. Every nontrivial path has $2$ endpoints, so $b + q \ge 2$, whence $c \ge t = a + (b + q)/2 \ge a + 1$.
+\end{proof}
+
+Now group pairs $(C, C')$ by their row and column identification patterns (partial bijections between the $\ell$ positions of $C$ and $C'$). A pattern pair with $r$ shared rows and $c$ shared columns admits $\fall{n}{2\ell - r}\fall{N}{2\ell - c} \le n^{2\ell - r} N^{2\ell - c}$ labellings. Multiplying by~\eqref{eq:term} and dividing by $(n N)^\ell$ bounds each single pattern-subset contribution by
+\begin{equation}\label{eq:patternterm}
+\beta^{2\ell - e} n^{a - \ell} N^{\ell - c} k^{-d} 3^{c_0} = \lambda_n^{2\ell} \beta^{-e} \gamma_n^a N^{a - c} k^{-d} 3^{c_0}.
+\end{equation}
+Put $R = \max\{1, \gamma_n\}$ and $B = \max\{1, \beta^{-1}\}$. For $0 < e < 2\ell$, Lemma~\ref{lem:graph} ($a - c \le -1$), $k \ge 1$, $c_0 \le \ell$, $a \le \ell$, and $e \le 2\ell$ imply~\eqref{eq:patternterm} $\le \lambda_n^{2\ell} (3 R B^2)^\ell / N$. For $S = \varnothing$ with $r + c \ge 1$,~\eqref{eq:emptycov} gives at most $\lambda_n^{2\ell} 3^c k^{-r} N^{-c} \le \lambda_n^{2\ell} 3^\ell (1/k + 1/N)$. Hence every non-full pattern-subset contribution is at most $\lambda_n^{2\ell} (3 R B^2)^\ell (1/k + 1/N)$.
+
+Finally, the number of row patterns is $\sum_{r = 0}^\ell \binom{\ell}{r}^2 r! \le (\ell + 1) \ell^{2\ell}$ (since $\binom{\ell}{r} \le \ell^r / r!$), so there are at most $(\ell + 1)^2 \ell^{4\ell}$ pattern pairs and at most $2^{2\ell} = 4^\ell$ subsets $S$ per pair. Multiplying $(3 R B^2)^\ell \cdot 4^\ell = (12 R B^2)^\ell$ by $(\ell + 1)^2 \ell^{4\ell}$ yields $H_\ell$ in~\eqref{eq:H}, completing the upper bound in~\eqref{eq:plantvar}; nonnegativity of all remaining covariance terms gives the lower bound $2\ell A_\ell$, and dividing by $(\E_{\Pp} C_\ell)^2 = \lambda_n^{2\ell} A_\ell^2$ yields~\eqref{eq:relative}.
+
+\section{Exact support-variance identity and obstructions}\label{sec:obstructions}
+
+\begin{proposition}[Exact support-variance identity and $\ell = o(\sqrt{k})$ necessity]\label{prop:support}
+Let $M = |\operatorname{supp}(x)| \sim \operatorname{Bin}(n, p)$ with $p = k / n$, and set $\mu_\ell = \E_{\Pp} C_\ell$. The planted relative variance decomposes via the law of total variance as
+\begin{equation}\label{eq:decomp}
+\frac{\Var_{\Pp} C_\ell}{\mu_\ell^2} = \underbrace{\frac{\Var_x(\E[C_\ell \mid x])}{\mu_\ell^2}}_{R_x} + \underbrace{\frac{\E_x[\Var(C_\ell \mid x)]}{\mu_\ell^2}}_{R_{\mathrm{cond}}},
+\end{equation}
+where
+\begin{equation}\label{eq:supportpositive}
+R_x = \sum_{s = 1}^\ell \frac{\fall{\ell}{s}^2}{s!\, \fall{n}{s}} \left(\frac{n - k}{k}\right)^s, \qquad \frac{\ell^2 (1 - k / n)}{k} \le R_x \le \exp\!\left(\frac{\ell^2 n}{k(n - \ell + 1)}\right) - 1.
+\end{equation}
+In particular, when $k = o(n)$, strong separation by $C_\ell$ requires $\ell = o(\sqrt{k})$.
+\end{proposition}
+
+\begin{proof}
+Since $x_i^2 = 1/k$ on $\operatorname{supp}(x)$ and $0$ outside, conditioning on $x$ gives
+\begin{equation}\label{eq:condmean}
+\E[C_\ell \mid x] = \frac{\beta^\ell \fall{N}{\ell}}{(n N)^{\ell/2} k^\ell}\, \fall{M}{\ell},
+\end{equation}
+so $R_x = \Var(\fall{M}{\ell}) / (\E \fall{M}{\ell})^2$. Write $M = \sum_{i = 1}^n B_i$ with i.i.d.\ $\operatorname{Bernoulli}(p)$ indicators, and expand $\fall{M}{\ell} = \sum_{i_1, \dots, i_\ell \text{ dist.}} \prod_{t=1}^\ell (p + (B_{i_t} - p))$. Dividing by $\E \fall{M}{\ell} = \fall{n}{\ell} p^\ell$, every subset $T \subseteq [n]$ of size $s \in \{1, \dots, \ell\}$ carries the exact orthogonal-chaos coefficient $\fall{\ell}{s} / (\fall{n}{s} p^s)$ multiplying $\prod_{i \in T} (B_i - p)$, whose squared norm is $[p(1 - p)]^s$. Summing over $\binom{n}{s}$ subsets yields the exact identity in~\eqref{eq:supportpositive}. The $s = 1$ term gives the lower bound $\ell^2 (1 - p) / (n p) = \ell^2(1 - k/n)/k$; using $\fall{\ell}{s} \le \ell^s$, $\fall{n}{s} \ge (n - \ell + 1)^s$, and $n - k \le n$ gives the exponential upper bound.
+\end{proof}
+
+As a concrete failure of fixed logarithmic degree, taking $n = N = 2^s$, $k = s$, and $\ell = s$ ($s \to \infty$) for any fixed $\beta > 1$ yields $\Var_{\Pp} C_s / (\E_{\Pp} C_s)^2 \ge R_x \ge s(1 - s / 2^s) \to \infty$, so $C_s$ fails to strongly separate (Figure~\ref{fig:decomp}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_planted_variance_decomposition.pdf}
+\caption{Exact variance decomposition~\eqref{eq:decomp}--\eqref{eq:supportpositive}. (a) Support ($R_x$) vs conditional-noise ($R_{\mathrm{cond}}$) relative variance at $n = N = 10^{12}, \beta = 1.5, \ell = 4$. (b) Exact support sums $R_x$ for $2 \le \ell \le 40$ at $k \in \{30, 100, 1000\}$ against the $s = 1$ lower bound. (c) Exact $(r, c)$ overlap bucket decomposition at $n = N = 10^{12}, k = 3, \beta = 1.5, \ell = 4$. (d) Slow-sparsity regime $k \approx \log\log n$, showing why $\ell = \lfloor \log n \rfloor$ explodes.}
+\label{fig:decomp}
+\end{figure}
+
+\begin{proposition}[Impossibility for bounded $k$]\label{prop:atom}
+Set $p_0 = (1 - k / n)^n$. Whenever $0 < p_0 < 1$, every square-integrable statistic $f$ satisfies
+\begin{equation}\label{eq:atom}
+\frac{|\E_{\Pp} f - \E_{\Qq} f|^2}{\max\{\Var_{\Pp} f,\, \Var_{\Qq} f\}} \le \frac{1 - p_0}{p_0}.
+\end{equation}
+In particular, if $k$ stays bounded ($p_0 \to e^{-k} > 0$), no statistic of any degree can strongly separate $\Pp$ and $\Qq$.
+\end{proposition}
+
+\begin{proof}
+On the event $\{x = 0\}$ (of probability $p_0$), the conditional data law is $\Qq$, so $\Pp = p_0 \Qq + (1 - p_0) \mathcal{R}$ for a mixture component $\mathcal{R}$. Letting $\mu_{\Qq} = \E_{\Qq} f$ and $\mu_{\mathcal{R}} = \E_{\mathcal{R}} f$, we have $\E_{\Pp} f - \mu_{\Qq} = (1 - p_0)(\mu_{\mathcal{R}} - \mu_{\Qq})$, and total variance yields $\Var_{\Pp} f \ge p_0 (1 - p_0)(\mu_{\mathcal{R}} - \mu_{\Qq})^2 = \frac{p_0}{1 - p_0}(\E_{\Pp} f - \E_{\Qq} f)^2$.
+\end{proof}
+
+\section{Exact dual-engine computations and open questions}\label{sec:audit}
+
+Two standalone Python scripts (\texttt{explore.py} and \texttt{independent\_audit.py}) verify all algebraic contraction identities in exact rational arithmetic via two completely independent engines: (i) the common-noise edge expansion of Lemma~\ref{lem:term}, and (ii) conditional columnwise Wick/Isserlis pairings of $\delta_{uv} + \beta x_u x_v$ integrated against~\eqref{eq:xmoment}. Both engines agree identically across all $44886$ cycle-overlap pattern pairs at $\ell = 2, 3, 4$ ($209760$ common-noise contractions: $49 / 173$ at $\ell = 2$, $1156 / 4714$ at $\ell = 3$, $43681 / 204873$ at $\ell = 4$), all $540$ finite parameter sets across $\ell \in \{2, 3, 4\}$, $n \in \{10^6, 10^{12}, 10^{30}\}$, $n/N \in \{1/4, 1, 4\}$, $k \in \{3, 5, 10, \widetilde{k}_n\}$, and $\beta \in \{0.1, 0.6, 1.1, 1.5, 3\}$, six complete small-matrix boundary models (e.g., $n = N = \ell = 2, k = 1, \beta = 2$ giving $(\E_{\Pp} C_2)^2 = 1$ and $\Var_{\Pp} C_2 = 76$), and $102$ exact binomial support-variance tests (Figure~\ref{fig:audit}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_finite_sample_and_audit.pdf}
+\caption{Exact dual-engine rational verification. (a)--(c) Separation ratios across all 540 parameter grid points for $\ell = 2, 3, 4$ showing exact agreement between the common-edge and conditional-Wick engines. (d) Six small-matrix and fractional-$k$ boundary models. (e) Summary of reconciled exact check counts.}
+\label{fig:audit}
+\end{figure}
+
+Several questions remain open beyond Theorem~\ref{thm:finite} and Corollary~\ref{cor:main}:
+\begin{enumerate}
+\item \emph{Sharp cycle-length dependence and computational complexity.} Proposition~\ref{prop:support} shows $\ell = o(\sqrt{k})$ is necessary while Theorem~\ref{thm:finite} uses the coarse combinatorial bound $H_\ell$ requiring $\ell \log \ell = o(\log \min(k, N))$. Determining the maximal separating length $\ell$ and whether polynomial-time evaluation (beyond direct $O(\ell n^\ell N^\ell)$ summation) achieves strong separation at minimal degree remain open.
+\item \emph{Near-critical BBP scaling.} Extending low-degree strong separation to shrinking supercritical gaps $\lambda_n - 1 \downarrow 0$ and characterizing the critical line $\lambda = 1$ under sparse priors remain open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the low-degree sparse-PCA formulation and open problem of Wein~\cite{Wein2025} and Ding, Kunisky, Wein, and Bandeira~\cite{DKWB2023}. It uses the bipartite signed-cycle statistic of Banerjee and Ma~\cite{BM2018,BM2022} above the classical BBP spectral threshold~\cite{BBP2005,BS2006}, explicitly distinguishing those prior results from the unconditional finite-sample planted-variance bound under the sparse binomial prior, the degree-$O(\sqrt{\log n})$ strong separation theorem, and the exact support-fluctuation variance identity established here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/bipartite-cycles-strong-separation-sparse-spiked-wishart}
+archive the LaTeX source files, vector figures, verification outputs, and both standalone Python verification scripts (\texttt{explore.py} and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{Wein2025,DKWB2023,BM2018,BBP2005}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $k = \ell = \log_2 n$ logarithmic-length failure and bounded-$k$ zero-atom impossibility), exact rational dual-engine Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as replacing $(M)_\ell$ by a deterministic norm or choosing fixed $\ell = \Theta(\log n)$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts using exact rational and integer symbolic arithmetic (tolerance $0$) across 44886 cycle-overlap pattern cases ($209760$ common-noise contractions for $2 \le \ell \le 4$), 540 parameter grid cases across $10^6 \le n \le 10^{30}$ and $0.1 \le \beta \le 3$, 102 exact binomial support-variance cases, and 6 complete small-matrix boundary models (down to $n = N = \ell = 2$ and fractional $k$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$Y, n, N, k, \beta$ & Data matrix, rows, samples, expected sparsity, spike strength & Section~\ref{sec:intro} \\
+$\Pp, \Qq, x, Z, g$ & Planted and null laws, sparse Rademacher spike, Gaussian noise and scores & Sections~\ref{sec:intro}--\ref{sec:proof} \\
+$\gamma_n, \gamma, \lambda_n, \lambda$ & Aspect ratio $n/N$, limit $\gamma$, signal ratio $\beta/\sqrt{\gamma_n}$, limit $\lambda$ & Section~\ref{sec:intro} \\
+$C_\ell, \ell, A_\ell, \mu_\ell$ & Simple bipartite $2\ell$-cycle sum, half-length, $\fall{n}{\ell}\fall{N}{\ell}/(nN)^\ell$, $\E_{\Pp} C_\ell$ & Section~\ref{sec:intro} \\
+$H_\ell, m, R, B$ & Variance counting factor, $\min(k, N)$, $\max\{1, \gamma_n\}$, $\max\{1, \beta^{-1}\}$ & Sections~\ref{sec:intro}--\ref{sec:proof} \\
+$S, e, r, c, a, d, c_0$ & Common noise edges, $|S|$, shared rows/cols, $S$-degree counts & Section~\ref{sec:proof} \\
+$M, p, R_x, R_{\mathrm{cond}}, p_0$ & Support size $|\operatorname{supp}(x)|$, $k/n$, support/conditional rel.\ variances, $(1-k/n)^n$ & Section~\ref{sec:obstructions} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BBP2005}
+J. Baik, G. Ben Arous, and S. P\'ech\'e,
+\emph{Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices},
+Ann. Probab. 33 (2005), no. 5, 1643--1697, arXiv:math/0403022.
+
+\bibitem{BS2006}
+J. Baik and J. W. Silverstein,
+\emph{Eigenvalues of large sample covariance matrices of spiked population models},
+J. Multivariate Anal. 97 (2006), no. 6, 1382--1408, arXiv:math/0408165.
+
+\bibitem{BM2018}
+D. Banerjee and Z. Ma,
+\emph{Asymptotic normality and analysis of variance of log-likelihood ratios in spiked random matrix models},
+arXiv:1804.00567, 2018.
+
+\bibitem{BM2022}
+D. Banerjee and Z. Ma,
+\emph{Optimal signal detection in some spiked random matrix models: likelihood ratio tests and linear spectral statistics},
+Ann. Statist. 50 (2022), no. 4, 1910--1932, doi:10.1214/21-AOS2150.
+
+\bibitem{DKWB2023}
+Y. Ding, D. Kunisky, A. S. Wein, and A. S. Bandeira,
+\emph{Subexponential-time algorithms for sparse PCA},
+Found. Comput. Math. 24 (2024), 865--914, arXiv:1907.11635.
+
+\bibitem{Wein2025}
+A. S. Wein,
+\emph{Computational complexity of statistics: new insights from low-degree polynomials},
+arXiv:2506.10748, 2025.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
