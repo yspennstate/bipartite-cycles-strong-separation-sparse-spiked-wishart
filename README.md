@@ -1,6 +1,6 @@
 # Simple bipartite cycles strongly separate sparse spiked Wishart models above the spectral transition
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 We prove that the ordered sum $C_\ell$ of simple bipartite $2\ell$-cycles strongly separates the binomial sparse-Rademacher spiked Wishart model from standard Gaussian noise whenever $n / N \to \gamma \in (0, \infty)$, $k \to \infty$ with $k \le n$, and $\beta > \sqrt{\gamma}$. Choosing $\ell = \max\{2, \lfloor \sqrt{\log \min(k, N)} \rfloor\}$ achieves strong separation at degree $2\ell = O(\sqrt{\log n})$ (in particular $O(\log n)$), with an unconditional finite-sample planted-variance bound controlling all overlap contractions and random support fluctuations. We also establish an exact support-variance identity proving relative variance at least $\ell^2(1 - k/n)/k$ and proving impossibility of strong separation when $k$ stays bounded.
