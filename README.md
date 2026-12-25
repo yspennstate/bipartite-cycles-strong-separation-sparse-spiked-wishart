@@ -1,5 +1,7 @@
 # Simple bipartite cycles strongly separate sparse spiked Wishart models above the spectral transition
 
+Zenodo: [doi:10.5281/zenodo.24716662](https://doi.org/10.5281/zenodo.24716662) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
